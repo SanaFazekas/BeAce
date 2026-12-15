@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Csatlakozz az Észpárbajhoz! – Diákbelépés</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --tip-bg: #eff6ff;
+      --tip-border: #93c5fd;
+      --error: #dc2626;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--tip-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.6rem;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .tip {
+      margin-top: 8px;
+      padding: 10px 12px;
+      background: var(--tip-bg);
+      border-left: 4px solid var(--tip-border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      color: #1e3a8a;
+    }
+
+    .avatar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .avatar-option {
+      position: relative;
+    }
+
+    .avatar-option input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .avatar-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 500;
+      background: #fff;
+      transition: all 0.15s ease;
+      min-height: 84px;
+    }
+
+    .avatar-emoji {
+      font-size: 1.6rem;
+      line-height: 1;
+    }
+
+    .avatar-option input[type="radio"]:checked + .avatar-card {
+      border-color: var(--primary);
+      background: var(--tip-bg);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+      font-weight: 700;
+    }
+
+    .error-msg {
+      color: var(--error);
+      font-size: 0.88rem;
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: var(--primary);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 6px;
+    }
+
+    .submit-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="badge">Észpárbaj</div>
+      <h1>Csatlakozz az Észpárbajhoz!</h1>
+      <p class="subtitle">Diákbelépés</p>
+    </header>
+
+    <form id="studentLoginForm" action="diak_bejelentkezes.php" method="POST" novalidate>
+      <div class="field">
+        <label for="playerName">Neved</label>
+        <input
+          type="text"
+          id="playerName"
+          name="player_name"
+          maxlength="30"
+          placeholder="Írd be a neved vagy beceneved"
+          required
+        />
+        <div class="tip">
+          💡 Nem kell a teljes, valódi neved: becenév, keresztnév vagy monogram is jó.
+        </div>
+        <div id="nameError" class="error-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label for="gameCode">Játék kódja</label>
+        <input
+          type="text"
+          id="gameCode"
+          name="game_code"
+          maxlength="20"
+          placeholder="Pl. ABC123"
+          required
+        />
+        <div id="codeError" class="error-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="field">
+        <label>🧑‍🎨 Avatar (válaszd ki a figurádat)</label>
+        <div id="avatarGrid" class="avatar-grid" role="radiogroup" aria-label="Avatar választó"></div>
+        <div id="avatarError" class="error-msg" aria-live="polite"></div>
+      </div>
+
+      <button type="submit" class="submit-btn">CSATLAKOZÁS</button>
+    </form>
+
+    <footer class="footer">
+      <div>
+        Oszd meg a barátaiddal:
+        <a href="#megosztas" id="shareHint">Megosztás Facebookon</a>
+      </div>
+      <div style="margin-top: 6px;">
+        <a href="#adatvedelem">Adatvédelmi nyilatkozat</a> · Észpárbaj 3.03
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const AVATARS = [
+      { id: "iskolas_fiu", label: "Iskolás fiú", emoji: "👦" },
+      { id: "iskolas_lany", label: "Iskolás lány", emoji: "👧" },
+      { id: "focista_fiu", label: "Focista fiú", emoji: "⚽" },
+      { id: "focista_lany", label: "Focista lány", emoji: "🥅" },
+      { id: "ovis_fiu", label: "Ovis fiú", emoji: "🧒" },
+      { id: "ovis_lany", label: "Ovis lány", emoji: "🎀" },
+      { id: "gorog_fiu", label: "Görög fiú", emoji: "🏛️" },
+      { id: "gorog_lany", label: "Görög lány", emoji: "🫒" },
+      { id: "szuperhos", label: "Szuperhős", emoji: "🦸‍♂️" },
+      { id: "szuperlany", label: "Szuperlány", emoji: "🦸‍♀️" },
+      { id: "lovag", label: "Lovag", emoji: "🛡️" },
+      { id: "harcos_lany", label: "Harcos lány", emoji: "⚔️" },
+      { id: "urhajos_kek", label: "Űrhajós (kék)", emoji: "👨‍🚀" },
+      { id: "urhajos_piros", label: "Űrhajós (piros)", emoji: "👩‍🚀" },
+      { id: "kek_robot", label: "Kék robot", emoji: "🤖" },
+      { id: "piros_robot", label: "Piros robot", emoji: "👾" },
+      { id: "zold_sarkany", label: "Zöld sárkány", emoji: "🐉" },
+      { id: "piros_sarkany", label: "Piros sárkány", emoji: "🔥" },
+      { id: "panda", label: "Panda", emoji: "🐼" },
+      { id: "medve", label: "Medve", emoji: "🐻" },
+      { id: "kutyus", label: "Kutyus", emoji: "🐶" },
+      { id: "cica", label: "Cica", emoji: "🐱" }
+    ];
+
+    const grid = document.getElementById("avatarGrid");
+    AVATARS.forEach((avatar, index) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "avatar-option";
+
+      const radioId = `avatar_${avatar.id}`;
+      wrapper.innerHTML = `
+        <input
+          type="radio"
+          id="${radioId}"
+          name="avatar"
+          value="${avatar.id}"
+          ${index === 0 ? "checked" : ""}
+        />
+        <label class="avatar-card" for="${radioId}">
+          <span class="avatar-emoji" aria-hidden="true">${avatar.emoji}</span>
+          <span>${avatar.label}</span>
+        </label>
+      `;
+      grid.appendChild(wrapper);
+    });
+
+    const form = document.getElementById("studentLoginForm");
+    const nameInput = document.getElementById("playerName");
+    const codeInput = document.getElementById("gameCode");
+    const nameError = document.getElementById("nameError");
+    const codeError = document.getElementById("codeError");
+    const avatarError = document.getElementById("avatarError");
+
+    form.addEventListener("submit", (e) => {
+      nameError.textContent = "";
+      codeError.textContent = "";
+      avatarError.textContent = "";
+
+      const nameVal = nameInput.value.trim();
+      const codeVal = codeInput.value.trim();
+      const selectedAvatar = form.querySelector('input[name="avatar"]:checked');
+
+      let isValid = true;
+
+      if (!nameVal) {
+        nameError.textContent = "Kérlek, írd be a neved vagy egy becenevet!";
+        isValid = false;
+      }
+
+      if (!codeVal) {
+        codeError.textContent = "Kérlek, add meg a játék kódját!";
+        isValid = false;
+      }
+
+      if (!selectedAvatar) {
+        avatarError.textContent = "Válassz ki egy avatart!";
+        isValid = false;
+      }
+
+      if (!isValid) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
